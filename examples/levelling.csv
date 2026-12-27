@@ -1,0 +1,5 @@
+station,bs,is,fs,remarks,start,end,method
+BM1,1.5,,,Start,100,99.48,hi
+A,,2.0,,,,,
+CP1,0.8,,1.2,Change point,,,
+BM2,,,1.6,End,,,
