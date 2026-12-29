@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="11" fill="#087964"/><path d="M7 29 20 8l13 21H7Zm8-10 18 10M20 8l-1 13L7 29" stroke="white" stroke-width="2" stroke-linejoin="round"/><g fill="#c1ffd9" stroke="#087964"><circle cx="20" cy="9" r="3.5"/><circle cx="8" cy="29" r="3.5"/><circle cx="32" cy="29" r="3.5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="land" x2="0.72" y2="1">
+      <stop stop-color="#0a9a79"/>
+      <stop offset=".55" stop-color="#047565"/>
+      <stop offset="1" stop-color="#024940"/>
+    </linearGradient>
+    <clipPath id="edge"><rect width="512" height="512" rx="116"/></clipPath>
+    <path id="contour" d="M-20 270C110 265 80 148 188 127S288 51 320 -20"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="512" height="512" fill="url(#land)"/>
+    <g stroke="#9bffdf" stroke-opacity=".18" stroke-width="4">
+      <use href="#contour"/><use href="#contour" y="-40"/><use href="#contour" y="-80"/><use href="#contour" y="-120"/>
+      <g transform="rotate(180 256 256)">
+        <use href="#contour"/><use href="#contour" y="-40"/><use href="#contour" y="-80"/><use href="#contour" y="-120"/>
+      </g>
+    </g>
+    <g id="stations">
+      <path d="M256 91 82 384H430Z" fill="#08584f"/>
+      <path d="M256 91V283L82 384Z" fill="#16ac8b"/>
+      <path d="M82 384 256 283 430 384Z" fill="#5fe3b4"/>
+      <path d="M256 91V283L82 384M256 283 430 384" stroke="#ecfffa" stroke-width="17"/>
+      <path d="M256 91 82 384H430Z" stroke="white" stroke-width="29" stroke-linejoin="round"/>
+      <g fill="white" stroke="#05685a" stroke-width="10">
+        <circle cx="82" cy="384" r="51"/><circle cx="430" cy="384" r="51"/>
+        <circle cx="256" cy="91" r="53" fill="#ffcd58"/>
+      </g>
+      <g fill="#05685a">
+        <circle cx="82" cy="384" r="22"/><circle cx="430" cy="384" r="22"/>
+        <circle cx="256" cy="91" r="22"/>
+      </g>
+    </g>
+  </g>
+</svg>
