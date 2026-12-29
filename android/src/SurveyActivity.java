@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.*;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -30,22 +31,36 @@ public final class SurveyActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        FrameLayout bars = new FrameLayout(this);
+        bars.setBackgroundColor(Color.WHITE);
         FrameLayout frame = new FrameLayout(this);
-        frame.setBackgroundColor(Color.rgb(6, 78, 70));
+        frame.setBackgroundResource(R.drawable.launch);
+        bars.addView(frame);
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
-            frame.setOnApplyWindowInsetsListener((v, insets) -> {
+            // Give Android's dark navigation buttons a light surface, including
+            // when the bar moves to the side of a landscape display.
+            getWindow().setNavigationBarContrastEnforced(false);
+            bars.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets nav = insets.getInsets(WindowInsets.Type.navigationBars());
                 Insets safe = insets.getInsets(WindowInsets.Type.systemBars()
                     | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-                v.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                v.setPadding(nav.left, 0, nav.right, nav.bottom);
+                frame.setPadding(safe.left - nav.left, safe.top,
+                    safe.right - nav.right, safe.bottom - nav.bottom);
                 return WindowInsets.CONSUMED;
             });
         }
-        setContentView(frame);
+        setContentView(bars);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().getInsetsController().setSystemBarsAppearance(
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+        }
         try {
             web = new WebView(this);
             web.setBackgroundColor(Color.TRANSPARENT);
-            frame.setBackgroundResource(R.drawable.launch);
             frame.addView(web);
             WebSettings settings = web.getSettings();
             settings.setJavaScriptEnabled(true);

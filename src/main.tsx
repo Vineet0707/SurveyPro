@@ -595,7 +595,7 @@ function App() {
             </p>
           )}
           <p>
-            SurveyPro Basic {android ? '1.1.0 · Android' : '1.1'} ·{' '}
+            SurveyPro Basic {android ? '1.1.1 · Android' : '1.1'} ·{' '}
             <a href="./LICENSE.txt" target={android ? '_self' : '_blank'} rel="noreferrer">
               MIT License
             </a>{' '}

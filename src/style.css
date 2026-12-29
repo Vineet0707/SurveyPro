@@ -941,7 +941,9 @@ li {
     gap: 14px;
   }
   .metrics div {
-    flex-basis: 120px;
+    flex-basis: max-content;
+    min-width: min(120px, 100%);
+    max-width: 100%;
   }
 }
 .plot {
@@ -1058,6 +1060,8 @@ article .metrics strong {
   }
   td.index {
     padding: 0;
+    width: auto;
+    margin-right: 36px;
     grid-column: 1/-1;
     font-size: 14px;
     line-height: 32px;

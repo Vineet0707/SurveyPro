@@ -18,7 +18,11 @@ try {
     $dex = (New-Item -ItemType Directory -Path "$build/dex").FullName
     $aapt = Join-Path $Tools 'aapt2.exe'
     $result = (New-Item -ItemType Directory -Path releases -Force).FullName
-    $apk = Join-Path $result 'SurveyPro-Basic-1.1.0.apk'
+    $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+    if (!(Select-String -Quiet -SimpleMatch -Path android/AndroidManifest.xml -Pattern ('android:versionName="' + $version + '"'))) {
+        throw 'Android and package versions differ.'
+    }
+    $apk = Join-Path $result "SurveyPro-Basic-$version.apk"
 
     pnpm.cmd exec tsc --noEmit
     pnpm.cmd exec vite build --mode android --outDir "$build/web"

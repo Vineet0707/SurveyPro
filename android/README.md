@@ -1,10 +1,12 @@
 # SurveyPro Basic for Android
 
-This local Android edition starts from SurveyPro Basic v1.1.0 (a07b0e5). It uses package `io.github.vineet0707.surveypro.basic`, version code 10100, Android 8.0 (API 26) or later and a current Android System WebView. It targets Android 16 (API 36).
+This local v1.1.1 update builds on the signed Android v1.1.0 release (c6a71b3). It uses package `io.github.vineet0707.surveypro.basic`, version code 10101, Android 8.0 (API 26) or later and a current Android System WebView. It targets Android 16 (API 36).
+
+The Android build pre-renders the decorative contour lines to reduce launch work. Survey plots still use the field-book data. This update improves navigation bar contrast and gives long results and observation numbers room on narrow screens.
 
 ## Installation and projects
 
-Transfer `SurveyPro-Basic-1.1.0.apk` to the phone. Open the file from the phone's file manager and review the Android installer prompt. Use only trusted copies. Check the SHA-256 file supplied alongside the APK if transferring it through another device.
+Transfer `SurveyPro-Basic-1.1.1.apk` to the phone. Open the file from the phone's file manager and review the Android installer prompt. Use only trusted copies. Check the SHA-256 file supplied alongside the APK if transferring it through another device. When updating an existing installation, use the same signing key and install over the previous version to retain local storage.
 
 The APK contains the dashboard, field books, calculators, diagrams, fonts, icon, wordmark and notices. The manifest requests no permissions. First launch requires no network connection. On Android 12 and later the system controls the first splash frame and uses the app's adaptive icon on teal. The app's loading view also includes the SurveyPro wordmark.
 

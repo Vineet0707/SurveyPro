@@ -5,9 +5,9 @@
         <item name="android:colorAccent">#087560</item>
         <item name="android:windowBackground">@drawable/launch</item>
         <item name="android:statusBarColor">@color/teal</item>
-        <item name="android:navigationBarColor">@color/teal</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="SurveyPro" parent="@style/BaseSurvey"/>
 </resources>
