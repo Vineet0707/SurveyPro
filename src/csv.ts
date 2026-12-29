@@ -52,8 +52,28 @@ export function report(p: Project, result: Result) {
     ['Rounded values. Verify independently before field use.'],
   ])
 }
+// Papa Parse chooses a single record separator. Convert CR and CRLF outside
+// quoted fields only, preserving multiline observations exactly.
+function normalizeRecords(text: string) {
+  if (!text.includes('\r')) return text
+  let quoted = false
+  let start = 0
+  const parts: string[] = []
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '"') {
+      if (quoted && text[i + 1] === '"') i++
+      else if (quoted || i === 0 || ',\r\n'.includes(text[i - 1])) quoted = !quoted
+    } else if (!quoted && text[i] === '\r') {
+      parts.push(text.slice(start, i), '\n')
+      if (text[i + 1] === '\n') i++
+      start = i + 1
+    }
+  }
+  return parts.join('') + text.slice(start)
+}
 export function parseCSV(text: string, name: string) {
-  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ''), {
+  const parsed = Papa.parse<string[]>(normalizeRecords(text.replace(/^\uFEFF/, '')), {
+    newline: '\n',
     delimiter: ',',
     skipEmptyLines: true,
   })
