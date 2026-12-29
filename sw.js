@@ -1,8 +1,8 @@
 
 const prefix='surveypro:'+self.registration.scope+':'
-const name=prefix+'e874c2b0c1393221'
+const name=prefix+'6e7a2ba456b8f0c9'
 // Native launch images are device-specific. Cache only the ones requested.
-const files=["LICENSE.txt","THIRD-PARTY-NOTICES.txt","assets/index-D--Zy_tk.js","assets/index-DTkIGFIw.css","assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2","assets/inter-cyrillic-wght-normal-2agz58b6.woff2","assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2","assets/inter-greek-wght-normal-Cya7PFu9.woff2","assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2","assets/inter-latin-wght-normal-B-_oQOMI.woff2","assets/inter-vietnamese-wght-normal-DhWuCktV.woff2","icons/app-192.png","icons/app-512.png","icons/apple-180.png","icons/maskable-512.png","index.html","manifest.webmanifest","survey.svg","wordmark.svg"]
+const files=["LICENSE.txt","THIRD-PARTY-NOTICES.txt","assets/index-Cdd5b7Dh.css","assets/index-DbGQuILF.js","assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2","assets/inter-cyrillic-wght-normal-2agz58b6.woff2","assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2","assets/inter-greek-wght-normal-Cya7PFu9.woff2","assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2","assets/inter-latin-wght-normal-B-_oQOMI.woff2","assets/inter-vietnamese-wght-normal-DhWuCktV.woff2","icons/app-192.png","icons/app-512.png","icons/apple-180.png","icons/maskable-512.png","index.html","manifest.webmanifest","survey.svg","wordmark.svg"]
 const launch=new URL('startup/',self.registration.scope).href
 self.addEventListener('install',e=>{
  const requests=files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))
