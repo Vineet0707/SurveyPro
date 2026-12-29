@@ -31,6 +31,7 @@ import { Icon, MapArt } from './Artwork'
 import { projectId, create, examples, kinds, specs, type Project, type Kind } from './projects'
 import { download, parseCSV } from './csv'
 import { Book } from './Book'
+import { android } from './android'
 import { InstallGuide, useInstall } from './Install'
 
 type DialogState =
@@ -116,7 +117,7 @@ function App() {
   const [modal, show] = useState<DialogState | null>(null)
   const [drawer, toggle] = useState(false)
   const [search, find] = useState('')
-  const [ready, cache] = useState(false),
+  const [ready, cache] = useState(android),
     [online, connect] = useState(navigator.onLine)
   const [large, enlarge] = useState(() => {
     try {
@@ -130,7 +131,7 @@ function App() {
     const status = () => connect(navigator.onLine)
     window.addEventListener('online', status)
     window.addEventListener('offline', status)
-    if (import.meta.env.PROD && 'serviceWorker' in navigator)
+    if (!android && import.meta.env.PROD && 'serviceWorker' in navigator)
       navigator.serviceWorker
         .register('./sw.js', { updateViaCache: 'none' })
         .then(() => navigator.serviceWorker.ready)
@@ -170,6 +171,20 @@ function App() {
     find('')
     window.scrollTo(0, 0)
   }
+  useEffect(() => {
+    if (!android) return
+    window.surveyBack = () => {
+      if (modal) dismiss()
+      else if (drawer) toggle(false)
+      else if (project) go('Projects')
+      else if (!home) go('Dashboard')
+      else return false
+      return true
+    }
+    return () => {
+      delete window.surveyBack
+    }
+  }, [modal, drawer, project, home])
   function save(p: Project) {
     setProjects((old) => [{ ...p, modified: Date.now() }, ...old.filter((a) => a.id !== p.id)])
   }
@@ -286,7 +301,7 @@ function App() {
             )}
           </div>
           <div className="line status">
-            {!online ? (
+            {!android && !online ? (
               <>
                 <WifiOff />
                 Offline
@@ -335,7 +350,7 @@ function App() {
                   <section>
                     <div className="between tool-heading">
                       <h2>Survey tools</h2>
-                      {!install.installed && (
+                      {!android && !install.installed && (
                         <button
                           className="install-app"
                           aria-haspopup="dialog"
@@ -564,20 +579,32 @@ function App() {
             Larger field-book text
           </label>
           <h3>Storage and offline use</h3>
+          {android ? (
+            <p>
+              All tools work offline. Projects are saved on this device inside SurveyPro Basic.
+              Browser projects use separate storage. Use Export CSV and Import CSV to transfer them.
+              Back up your field books before clearing app data or uninstalling.
+            </p>
+          ) : (
+            <p>
+              {ready
+                ? 'The app is cached for offline use.'
+                : 'Offline cache unavailable. Open the production build on localhost or HTTPS and wait for Offline ready.'}{' '}
+              Projects are stored only in this browser on this site. Clearing site data or using
+              private browsing can erase them. Export CSV backups regularly.
+            </p>
+          )}
           <p>
-            {ready
-              ? 'The app is cached for offline use.'
-              : 'Offline cache unavailable. Open the production build on localhost or HTTPS and wait for Offline ready.'}{' '}
-            Projects are stored only in this browser on this site. Clearing site data or using
-            private browsing can erase them. Export CSV backups regularly.
-          </p>
-          <p>
-            SurveyPro Basic 1.1 ·{' '}
-            <a href="./LICENSE.txt" target="_blank" rel="noreferrer">
+            SurveyPro Basic {android ? '1.1.0 · Android' : '1.1'} ·{' '}
+            <a href="./LICENSE.txt" target={android ? '_self' : '_blank'} rel="noreferrer">
               MIT License
             </a>{' '}
             ·{' '}
-            <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noreferrer">
+            <a
+              href="./THIRD-PARTY-NOTICES.txt"
+              target={android ? '_self' : '_blank'}
+              rel="noreferrer"
+            >
               Third-party notices
             </a>
           </p>

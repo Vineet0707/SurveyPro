@@ -1,3 +1,4 @@
+import { android, saveAndroidCsv } from './android.ts'
 import Papa from 'papaparse'
 import { create, kinds, specs, type Project } from './projects.ts'
 import type { Result, Row } from './core.ts'
@@ -101,14 +102,15 @@ export function parseCSV(text: string, name: string) {
   return p
 }
 export function download(p: Project, result?: Result) {
-  const blob = new Blob(['\uFEFF', result ? report(p, result) : observations(p)], {
-    type: 'text/csv;charset=utf-8',
-  })
-  const link = document.createElement('a')
-  link.download =
+  const text = '\uFEFF' + (result ? report(p, result) : observations(p))
+  const filename =
     p.name.replace(/[^\p{L}\p{N} _-]/gu, '_').slice(0, 80) +
     (result ? ' results' : ' observations') +
     '.csv'
+  if (android) return saveAndroidCsv(filename, text)
+  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' })
+  const link = document.createElement('a')
+  link.download = filename
   link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 30000)
