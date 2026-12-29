@@ -12,8 +12,14 @@ writeFileSync(
   `
 const prefix='surveypro:'+self.registration.scope+':'
 const name=prefix+'${version}'
-const files=${JSON.stringify(files)}
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files))))
+// Native launch images are device-specific. Cache only the ones requested.
+const files=${JSON.stringify(files.filter((f) => !f.startsWith('startup/')))}
+const launch=new URL('startup/',self.registration.scope).href
+self.addEventListener('install',e=>{
+ const requests=files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))
+ e.waitUntil(caches.open(name).then(cache=>cache.addAll(requests)))
+})
+// Keep the current app usable until all its windows close. Never reload an open field book.
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==name)await caches.delete(k)
  await self.clients.claim()
@@ -25,7 +31,13 @@ self.addEventListener('fetch',e=>{
  const path=new URL(e.request.url).pathname
  const home=new URL(self.registration.scope).pathname
  const url=e.request.mode==='navigate'&&path===home?'index.html':e.request
- return (await c.match(url,{ignoreVary:true}))||fetch(e.request)
+ const hit=await c.match(url,{ignoreVary:true})
+ if(hit)return hit
+ const response=await fetch(e.request)
+ if(response.ok&&e.request.url.startsWith(launch)&&!new URL(e.request.url).search&&response.headers.get('Content-Type')?.startsWith('image/png')){
+   await c.put(e.request,response.clone()).catch(()=>{})
+ }
+ return response
  })())
 })
 `,

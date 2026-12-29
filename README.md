@@ -19,7 +19,19 @@ Open [SurveyPro on this computer](http://127.0.0.1:4173/). Wait for **Offline re
 
 For development, run `pnpm dev --host 127.0.0.1` and open [the development server](http://127.0.0.1:5173/). Offline caching is enabled in production builds only. Development and preview use separate browser storage.
 
-### Phones and offline use
+### Install SurveyPro Basic
+
+Open [SurveyPro Basic](https://vineet0707.github.io/SurveyPro/) in a regular browser window and choose **Install app** beside **Survey tools**. The browser controls whether a native prompt is available.
+
+- **Android** — In Chrome, select **Install on this device** when offered, or use **More → Add to Home screen → Install**.
+- **iPhone** — In Safari, select **Share → Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**.
+- **Desktop** — Use the install icon in Chrome or Edge, or choose **File → Add to Dock** in Safari on a supported Mac.
+
+Open the installed app while online and wait for **Offline ready**. Try closing it and reopening in airplane mode. An installed app can have separate storage, particularly on iPhone. Back up important projects using **Export CSV** in the original browser and import them into the app if needed.
+
+The build generates standard PNG icons, a maskable Android icon, an Apple touch icon and portrait and landscape startup images for common iPhone screens. The operating system controls the native splash screen. A matching in-page launch screen appears while the app loads. All assets are local.
+
+### Offline use and storage
 
 - The production build is the entire `dist/` folder. Serve it from a trusted HTTPS origin or a server on the same device's loopback address. Opening `index.html` directly does not provide offline operation. A phone's loopback address points to the phone itself.
 - Load the app once on each device. The service worker caches versioned application files. To pick up a new build, load it online, close all tabs for this site and reopen it. Browser storage eviction can remove cached files.
@@ -111,9 +123,9 @@ pnpm build
 pnpm test:ui
 ```
 
-The first command runs Node tests for all four modules, both levelling methods, CSV handling and the example files. Build runs TypeScript checks, Vite and the offline cache generator. Playwright uses installed Google Chrome by default and starts or reuses the local preview on port 4173. To use bundled Chromium instead, run `pnpm exec playwright install chromium` and set `$env:PW_CHANNEL = "chromium"` in PowerShell before running the UI tests.
+The first command runs Node tests for all four modules, both levelling methods, CSV handling and the example files. Build runs TypeScript checks, Vite, the PWA asset generator and the offline cache generator. Playwright uses installed Google Chrome by default and starts an isolated local preview on port 4273. The tests check Chrome installability using a disposable profile, simulate prompt dismissal, and exercise phone layouts and offline relaunch. To use bundled Chromium instead, run `pnpm exec playwright install chromium` and set `$env:PW_CHANNEL = "chromium"` in PowerShell before running the UI tests.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The main files are `src/level.ts`, `src/geometry.ts`, `src/projects.ts`, `src/csv.ts`, `src/Book.tsx`, `src/main.tsx` and `offline.mjs`. Tests live in `tests/`.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The main files are `src/level.ts`, `src/geometry.ts`, `src/projects.ts`, `src/csv.ts`, `src/Book.tsx`, `src/main.tsx`, `src/Install.tsx`, `pwa-assets.mjs` and `offline.mjs`. Tests live in `tests/`.
 
 ## Publish source to GitHub when ready
 

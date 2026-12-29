@@ -2,14 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#085b50" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#064e46" />
+    <meta
+      name="description"
+      content="SurveyPro Basic is an offline surveying field book for levelling, coordinates, traverses and areas."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SurveyPro" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" href="./survey.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>SurveyPro · Survey workspace</title>
+    <style>
+      .launch {
+        position: fixed;
+        inset: 0;
+        background: #064e46;
+        color: white;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 20px;
+        font:
+          700 32px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: -1.5px;
+      }
+    </style>
   </head>
   <body style="margin: 0">
-    <div id="root"></div>
+    <div id="root">
+      <div class="launch" role="status">
+        <img src="./survey.svg" width="100" height="100" alt="" />
+        <img src="./wordmark.svg" alt="SurveyPro" width="158" height="34" />
+        <noscript>Enable JavaScript to open your field books.</noscript>
+      </div>
+    </div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

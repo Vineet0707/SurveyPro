@@ -31,11 +31,12 @@ import { Icon, MapArt } from './Artwork'
 import { projectId, create, examples, kinds, specs, type Project, type Kind } from './projects'
 import { download, parseCSV } from './csv'
 import { Book } from './Book'
+import { InstallGuide, useInstall } from './Install'
 
 type DialogState =
   | { type: 'new' | 'import'; kind?: Kind }
   | { type: 'edit' | 'delete' | 'actions'; project: Project }
-  | { type: 'guide' | 'settings' }
+  | { type: 'guide' | 'settings' | 'install' }
 const key = 'surveypro-v1'
 function validRecord(r: unknown) {
   return (
@@ -95,7 +96,7 @@ function Modal({
     return () => el.close()
   }, [])
   return (
-    <dialog ref={ref} onCancel={close}>
+    <dialog aria-label={title} ref={ref} onCancel={close}>
       <div className="between">
         <h2>{title}</h2>
         <button className="icon" aria-label="Close" onClick={close}>
@@ -108,6 +109,7 @@ function Modal({
 }
 function App() {
   const [initial] = useState(read)
+  const install = useInstall()
   const [projects, setProjects] = useState(initial.projects)
   const [error, setError] = useState(initial.error)
   const [page, setPage] = useState<'Dashboard' | 'Projects' | string>('Dashboard')
@@ -130,7 +132,7 @@ function App() {
     window.addEventListener('offline', status)
     if (import.meta.env.PROD && 'serviceWorker' in navigator)
       navigator.serviceWorker
-        .register('./sw.js')
+        .register('./sw.js', { updateViaCache: 'none' })
         .then(() => navigator.serviceWorker.ready)
         .then(() => cache(true))
         .catch(() => cache(false))
@@ -331,7 +333,18 @@ function App() {
                     </div>
                   </section>
                   <section>
-                    <h2>Survey tools</h2>
+                    <div className="between tool-heading">
+                      <h2>Survey tools</h2>
+                      {!install.installed && (
+                        <button
+                          className="install-app"
+                          aria-haspopup="dialog"
+                          onClick={() => show({ type: 'install' })}
+                        >
+                          <Download aria-hidden /> Install app
+                        </button>
+                      )}
+                    </div>
                     <div className="tools">
                       {kinds.map((k) => (
                         <button key={k} className={'tool panel ' + k} onClick={() => add(k)}>
@@ -530,6 +543,11 @@ function App() {
           </p>
         </Modal>
       )}
+      {modal?.type === 'install' && (
+        <Modal title="Install SurveyPro" close={dismiss}>
+          <InstallGuide install={install} ready={ready} close={dismiss} />
+        </Modal>
+      )}
       {modal?.type === 'settings' && (
         <Modal title="Settings" close={dismiss}>
           <label className="line">
@@ -554,7 +572,7 @@ function App() {
             private browsing can erase them. Export CSV backups regularly.
           </p>
           <p>
-            SurveyPro 1.0 ·{' '}
+            SurveyPro Basic 1.1 ·{' '}
             <a href="./LICENSE.txt" target="_blank" rel="noreferrer">
               MIT License
             </a>{' '}
