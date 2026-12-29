@@ -326,9 +326,26 @@ function App() {
                     <div>
                       <h1>Survey workspace</h1>
                       <p>Manage your projects and run survey calculations.</p>
-                      <div className="line">
+                      <div className="line workspace-actions">
                         {addButton}
                         {importButton}
+                        {online ? (
+                          <a
+                            className="apk-download"
+                            href="https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.0/SurveyPro-Basic-1.1.0.apk"
+                            download="SurveyPro-Basic-1.1.0.apk"
+                            referrerPolicy="no-referrer"
+                            title="SurveyPro Basic v1.1.0 · Android 8.0+ · 433 KiB"
+                          >
+                            <Download aria-hidden />
+                            Download Android APK
+                          </a>
+                        ) : (
+                          <span className="apk-offline">
+                            <WifiOff aria-hidden />
+                            Go online to download the APK
+                          </span>
+                        )}
                       </div>
                     </div>
                   </section>

@@ -339,6 +339,52 @@ main > div + section {
 .hero .secondary:hover {
   background: #ffffff28;
 }
+.workspace-actions {
+  flex-wrap: wrap;
+}
+.apk-download,
+.apk-offline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 630;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9px;
+  text-align: center;
+}
+.apk-download {
+  background: #bcf5dc;
+  color: #064d41;
+  text-decoration: none;
+}
+.apk-download:hover {
+  background: #dcffef;
+}
+.apk-download:focus-visible {
+  outline: 3px solid #ffcf65;
+  outline-offset: 3px;
+}
+.apk-offline {
+  padding-inline: 10px;
+  background: #064940;
+  color: #e0f7ef;
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 660px) {
+  .workspace-actions .apk-download,
+  .workspace-actions .apk-offline {
+    flex-basis: 100%;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .workspace-actions button {
+    flex: 1;
+  }
+}
 .tools {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
