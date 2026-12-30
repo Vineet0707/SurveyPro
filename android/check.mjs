@@ -2,7 +2,7 @@
 // simulates the Android MessagePort and picker. It does not install the APK.
 import { execFileSync } from 'node:child_process'
 import { chromium, devices, expect } from '@playwright/test'
-const apk = process.argv[2] || 'releases/SurveyPro-Basic-1.1.1.apk'
+const apk = process.argv[2] || 'releases/SurveyPro-Basic-1.1.2.apk'
 const html = execFileSync('tar.exe', ['-xOf', apk, 'assets/index.html'], { maxBuffer: 8_000_000 })
 const browser = await chromium.launch({ channel: 'chrome' })
 const origin = 'https://appassets.androidplatform.net/'

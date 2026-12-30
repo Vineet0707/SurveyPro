@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.vineet0707.surveypro.basic"
-    android:versionCode="10101" android:versionName="1.1.1">
+    android:versionCode="10102" android:versionName="1.1.2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
     <uses-feature android:name="android.software.webview" android:required="true"/>
     <application
