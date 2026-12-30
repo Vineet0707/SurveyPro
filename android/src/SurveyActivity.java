@@ -60,6 +60,10 @@ public final class SurveyActivity extends Activity {
         }
         try {
             web = new WebView(this);
+            // The offline field book is a 2D document. Draw this view into a bitmap
+            // so the initial page need not compile a full set of GPU shaders.
+            // Keep the window and the rest of Android hardware accelerated.
+            web.setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null);
             web.setBackgroundColor(Color.TRANSPARENT);
             frame.addView(web);
             WebSettings settings = web.getSettings();
