@@ -8,9 +8,9 @@ test('Android download is separate from web installation and responds to connect
   const link = page.getByRole('link', { name: 'Download Android APK' })
   await expect(link).toHaveAttribute(
     'href',
-    'https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.1/SurveyPro-Basic-1.1.1.apk',
+    'https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.2/SurveyPro-Basic-1.1.2.apk',
   )
-  await expect(link).toHaveAttribute('download', 'SurveyPro-Basic-1.1.1.apk')
+  await expect(link).toHaveAttribute('download', 'SurveyPro-Basic-1.1.2.apk')
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 800 })
     await expect(link).toBeInViewport()

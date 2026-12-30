@@ -21,9 +21,9 @@ For development, run `pnpm dev --host 127.0.0.1` and open [the development serve
 
 ### Install SurveyPro Basic
 
-**[Download Android APK](https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.1/SurveyPro-Basic-1.1.1.apk)** · v1.1.1 · 689 KiB · Android 8.0+ with an updated Android System WebView
+**[Download Android APK](https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.2/SurveyPro-Basic-1.1.2.apk)** · v1.1.2 · 689 KiB · Android 8.0+ with an updated Android System WebView
 
-The signed Android app runs offline from first launch. To update from v1.1.0, back up your field books and install the new APK over the previous version. Use **Export CSV** in the browser and **Import CSV** in the Android app to transfer projects between their separate storage areas. See the [GitHub Release](https://github.com/Vineet0707/SurveyPro/releases/tag/v1.1.1) for the checksum and [Android build instructions](https://github.com/Vineet0707/SurveyPro/tree/v1.1.1/android).
+The signed Android app runs offline from first launch. To update from v1.1.0 or v1.1.1, back up your field books and install the new APK over the previous version. Use **Export CSV** in the browser and **Import CSV** in the Android app to transfer projects between their separate storage areas. See the [GitHub Release](https://github.com/Vineet0707/SurveyPro/releases/tag/v1.1.2) for the checksum and [Android build instructions](https://github.com/Vineet0707/SurveyPro/tree/v1.1.2/android).
 
 #### Install the web app
 
