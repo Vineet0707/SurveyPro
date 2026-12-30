@@ -332,10 +332,10 @@ function App() {
                         {online ? (
                           <a
                             className="apk-download"
-                            href="https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.2/SurveyPro-Basic-1.1.2.apk"
-                            download="SurveyPro-Basic-1.1.2.apk"
+                            href="https://github.com/Vineet0707/SurveyPro/releases/download/v1.1.3/SurveyPro-Basic-1.1.3.apk"
+                            download="SurveyPro-Basic-1.1.3.apk"
                             referrerPolicy="no-referrer"
-                            title="SurveyPro Basic v1.1.2 · Android 8.0+ · 689 KiB"
+                            title="SurveyPro Basic v1.1.3 · Android 8.0+ · 689 KiB"
                           >
                             <Download aria-hidden />
                             Download Android APK
